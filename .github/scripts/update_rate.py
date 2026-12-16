@@ -7,14 +7,14 @@ URL = "https://www.cathaybk.com.tw/cathaybk/personal/product/deposit/currency-bi
 req = Request(URL, headers={"User-Agent": "Mozilla/5.0"})
 html = urlopen(req, timeout=30).read().decode("utf-8", "ignore")
 text = re.sub(r"<[^>]+>", " ", html)
-text = re.sub(r"\\s+", " ", unescape(text))
-m = re.search(r"日圓\\s*JPY(.{0,1800}?)人民幣", text)
+text = re.sub(r"\s+", " ", unescape(text))
+m = re.search(r"日圓\s*JPY(.{0,1800}?)人民幣", text)
 if not m:
-    m = re.search(r"日圓\\s*JPY(.{0,1800})", text)
+    m = re.search(r"日圓\s*JPY(.{0,1800})", text)
 if not m:
     raise SystemExit("Could not locate JPY section on Cathay official rate page")
 section = m.group(1)
-cash = re.search(r"現鈔匯率\\s+([0-9.]+)\\s+([0-9.]+)", section)
+cash = re.search(r"現鈔匯率\s+([0-9.]+)\s+([0-9.]+)", section)
 if not cash:
     raise SystemExit("Could not parse JPY cash buy/sell rate")
 rate = float(cash.group(2))
